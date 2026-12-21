@@ -81,12 +81,12 @@
 <div class="wrap split">
 <div class="quote-side">
 <h2>Get a quote</h2>
-<p class="lead">Tell us what you want built and roughly how big it is. If you have photos, mention it and we will tell you where to send them.</p>
+<p class="lead">Tell us what you want built and roughly how big it is. If you have photos, you can add them in WhatsApp.</p>
 <p>We come to all Melbourne suburbs. Prefer to talk? Call us.</p>
 <a class="big" href="tel:+61447233448">0447 233 448</a>
 <!-- email: quote section -->
 </div>
-<form class="q" action="https://formspree.io/f/[FORMSPREE_ID]" method="post">
+<form class="q" action="https://wa.me/61447233448" method="get">
 <div class="two">
 <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
 <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="8" required></div>
@@ -95,11 +95,8 @@
 <div class="f"><label for="q-suburb">Suburb</label><input id="q-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="Any Melbourne suburb" required></div>
 <div class="f"><label for="q-service">Service</label><select id="q-service" name="service" required><option value="" disabled selected>Choose one</option><option>Colorbond fencing</option><option>Timber paling fencing</option><option>Slat fencing or privacy screen</option><option>Retaining wall or sleeper plinth</option><option>Synthetic grass</option><option>Concrete driveway</option><option>Landscaping</option><option>More than one of these</option></select></div>
 </div>
-<div class="f"><label for="q-message">Message</label><textarea id="q-message" name="message" rows="4" placeholder="Rough length or area, what is there now, and anything we should know" required></textarea></div>
-<div class="hp" aria-hidden="true"><label for="q-gotcha">Leave this empty</label><input id="q-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-<input type="hidden" name="_subject" value="Quote request from the Greenedge website">
-<p class="msg" role="alert"></p>
-<button class="btn btn-green" type="submit">Send my request</button>
+<div class="f"><label for="q-message">Message</label><textarea id="q-message" name="text" rows="4" placeholder="Rough length or area, what is there now, and anything we should know" required></textarea></div>
+<button class="btn btn-green" type="submit">Send on WhatsApp</button>
 </form>
 </div>
 </section>
@@ -131,6 +128,6 @@
 <a class="btn btn-green" href="tel:+61447233448"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>Call</a>
 <a class="btn btn-go" href="#quote">Get a quote</a>
 </div>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

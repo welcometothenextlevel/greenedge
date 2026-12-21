@@ -37,29 +37,23 @@
     items.forEach(function (i) { io.observe(i); });
   } else { items.forEach(function (i) { i.classList.add('in'); }); }
 
-  /* Quote form */
+  /* Quote form: opens WhatsApp with the details filled in. The visitor still presses send there. */
   var form = $('form.q');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = $('button', form), msg = $('.msg', form);
-    msg.textContent = '';
-    btn.disabled = true;
-    btn.textContent = 'Sending';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.status);
-        var done = document.createElement('div');
-        done.className = 'done';
-        done.tabIndex = -1;
-        done.setAttribute('role', 'status');
-        done.innerHTML = '<h3>Thanks, your request has been sent.</h3><p>We will call you back to talk through the job. If it is urgent, call <a href="tel:+61447233448">0447 233 448</a>.</p>';
-        form.replaceWith(done);
-        done.focus();
-      })
-      .catch(function () {
-        btn.disabled = false;
-        btn.textContent = 'Send my request';
-        msg.textContent = 'Sorry, that did not send. Please call 0447 233 448 or try again.';
-      });
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var text = 'Hi Greenedge, I would like a quote.\n\nName: ' + v('name') + '\nPhone: ' + v('phone') +
+      '\nSuburb: ' + v('suburb') + '\nService: ' + v('service') + '\n\n' + v('text');
+    var url = form.action + '?text=' + encodeURIComponent(text);
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null; else location.href = url;
+    var done = document.createElement('div');
+    done.className = 'done';
+    done.tabIndex = -1;
+    done.setAttribute('role', 'status');
+    done.innerHTML = '<h3>One more step: press send in WhatsApp.</h3><p>Your details are filled in there, and you can add photos. If WhatsApp did not open, <a target="_blank" rel="noopener">open it here</a> or call <a href="tel:+61447233448">0447 233 448</a>.</p>';
+    $('a', done).href = url;
+    form.replaceWith(done);
+    done.focus();
   });
 })();
