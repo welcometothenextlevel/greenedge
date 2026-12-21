@@ -6,7 +6,7 @@
   var box = document.querySelector('.box'), img = box.querySelector('img'), cap = box.querySelector('.cap');
   var shown = items, at = 0, startX = null;
 
-  /* Filter. gallery.html#colorbond opens with that filter on. */
+  /* Filter. gallery#colorbond opens with that filter on. */
   function filter(key) {
     if (!btns.some(function (b) { return b.dataset.f === key; })) key = 'all';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === key); });

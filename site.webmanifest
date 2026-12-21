@@ -1,7 +1,7 @@
 {
   "name": "Greenedge Fencing & Landscaping",
   "short_name": "Greenedge",
-  "start_url": "index.html",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#F6F4EE",
   "theme_color": "#1D5433",
